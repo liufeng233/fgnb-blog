@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+---
+<Base title="从零做一个合成小游戏" description="物理掉落、合成判定、难度曲线，文章里直接嵌可玩演示，先玩再学。">
+<main class="wrap"><Nav />
+<div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+  <span><span class="tag grow">🌿 生长中</span><span class="meta">干货教程 · 边看边玩 · 2026-12-16</span></span>
+  <button class="readtoggle" id="readBtn">☀ 暖白阅读</button>
+</div>
+<h1 class="page">从零做一个合成小游戏</h1>
+<p class="lede">物理掉落、合成判定、难度曲线。先玩下面这个小演示，感受一下合成的爽点在哪，再往下看它是怎么搭的。</p>
+
+<div class="card" style="text-align:center;padding:26px">
+  <div id="demoStage" style="font-size:34px;letter-spacing:.3em;min-height:52px">● ● ●</div>
+  <button class="btn btn-accent" id="demoBtn" style="padding:12px 26px;font-size:14px">点我合成试试</button>
+  <div id="demoMsg" style="color:var(--muted);font-size:13px;margin-top:12px">两个同级相碰，合成高一级</div>
+</div>
+
+<article class="prose">
+<h2>合成游戏的骨架就三件事</h2>
+<p>第一，<strong>掉落</strong>：玩家选位置，物件掉进容器，物理引擎负责堆叠和滚动。第二，<strong>合成判定</strong>：两个同级物件接触，立刻合并成高一级，并给一个明确的反馈——放大、闪光、音效，至少占一样。第三，<strong>失败线</strong>：堆过警戒线并停留一段时间，游戏结束。</p>
+<p>上面演示里你点按钮走的就是判定逻辑的最小版：同级合并、等级上升、到顶给奖励反馈。真实游戏里这一步由物理碰撞触发，但规则一模一样。</p>
+<h2>难度曲线怎么调</h2>
+<ul>
+<li><strong>掉落池</strong>：只掉低等级物件，高等级只能靠合成。掉落池的等级上限决定了局长。</li>
+<li><strong>容器宽度</strong>：越窄越难。先用宽容器验证手感，再逐步收窄。</li>
+<li><strong>合成反馈强度</strong>：反馈越爽，玩家越愿意冒险往高处堆，变相提高了难度容忍度。</li>
+</ul>
+<h2>下一步</h2>
+<p>这篇还在生长中：下一节补物理引擎选型和「物件卡在缝里不判定」的处理。完整成品可以看作品集里的《小丸子合成屋》。</p>
+</article>
+<Footer /></main>
+<script>
+var rb=document.getElementById('readBtn');
+rb.addEventListener('click',function(){
+  document.body.classList.toggle('warm');
+  rb.textContent=document.body.classList.contains('warm')?'🌙 回到暗色':'☀ 暖白阅读';
+});
+var stage=document.getElementById('demoStage'),msg=document.getElementById('demoMsg'),n=0;
+var states=[
+  ['● ● ●','两个同级相碰，合成高一级'],
+  ['● ●','合成！还剩两个，再点'],
+  ['●','大丸子诞生 🎉 这就是合成的爽点'],
+  ['● ● ●','再来一局：规则就是这么简单']
+];
+document.getElementById('demoBtn').addEventListener('click',function(){
+  n=(n+1)%states.length;
+  stage.textContent=states[n][0];msg.textContent=states[n][1];
+  stage.style.transform='scale(1.12)';setTimeout(function(){stage.style.transform=''},160);
+});
+</script>
+</Base>

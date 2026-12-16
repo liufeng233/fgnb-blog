@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+const items = [
+  '用 AI 把小游戏做到微信首发，完整路线',
+  '表情包帧率的隐藏标准',
+  '一个人维护周刊八年的编辑法',
+  '（待选）本周第 4 篇',
+  '（待选）本周第 5 篇',
+];
+---
+<Base title="fgnb 精选 第 1 期" description="第 1 期：这一周值得看的 5 篇，附导读。">
+<main class="wrap"><Nav />
+<div class="eyebrow" style="margin-top:28px">fgnb 精选 — 第 1 期</div>
+<h1 class="page">这一周值得看的 5 篇</h1>
+<p class="lede">本期结构先行，真实条目与原文链接待填——不编造链接，选好了再上。</p>
+{items.map((t,i) => <div class="card"><span class="meta" style="margin:0">0{i+1}</span><h3>{t}</h3><p>导读待填：为什么值得看、核心一句、原文直达。</p></div>)}
+<Footer /></main></Base>

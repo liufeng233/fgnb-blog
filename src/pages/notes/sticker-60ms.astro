@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+---
+<Base title="表情包 60ms 一帧，我们踩过的坑" description="峰值动作必须留到最后一帧、第二半段绝不放慢——12 张栗子表情的完整复盘。">
+<main class="wrap"><Nav />
+<div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+  <span><span class="tag ever">🌳 常青</span><span class="meta">AI 实训笔记 · 12 分钟 · 2026-12-16</span></span>
+  <button class="readtoggle" id="readBtn">☀ 暖白阅读</button>
+</div>
+<h1 class="page">表情包 60ms 一帧，我们踩过的坑</h1>
+<p class="lede">峰值动作必须留到最后一帧、第二半段绝不放慢。这是做完 12 张栗子动态表情之后，留下来的硬规矩。</p>
+<article class="prose">
+<h2>先说结论</h2>
+<p>微信动态表情的节奏感，八成由帧率决定。我们最终锁定的规格是：全程统一 <code>60ms/帧</code>，不许在后半段偷偷放慢；最夸张的那个动作——峰值——必须压在最后一帧，戛然而止，循环回去再来一遍。</p>
+<p>听起来反直觉：一般动画讲究缓入缓出，收尾要柔。但表情包不是短片，它在聊天窗口里循环播放。峰值留在最后，观众的眼睛会被「没看够」勾住，一遍遍重播；峰值放在中间、后面拖个软绵绵的收尾，循环点就泄了气。</p>
+<h2>踩过的三个坑</h2>
+<ul>
+<li><strong>第二半段放慢。</strong>生成视频时模型天然喜欢在结尾减速，抽帧一看，后半段帧距明显变长。解法是抽帧时按统一时间间隔硬切，宁可丢帧，不许变速。</li>
+<li><strong>峰值不在最后一帧。</strong>动作设计时就要倒着想：最后一帧是什么姿态，前面所有帧都是为它蓄力。先定峰值图，再往回排过程。</li>
+<li><strong>透明底边缘脏。</strong>抠图后的半透明边缘在深色聊天背景上会显脏晕。边缘要压实，必要时加一圈细描边，深浅底各验一遍。</li>
+</ul>
+<h2>流程长什么样</h2>
+<p>我们的管线是：先定清单和分镜，一张表情只表达一个情绪；每张先出高清动作静图锁定角色长相，再生成动作、抽帧、统一 60ms、验透明底。角色一致性靠锚点图锁死，不靠运气。</p>
+<p>这套东西后来长成了「微信动态表情包工坊」工具，挂在作品集里。下一篇笔记会写透明帧表是怎么自动生成的。</p>
+</article>
+<Footer /></main>
+<script>
+var rb=document.getElementById('readBtn');
+rb.addEventListener('click',function(){
+  document.body.classList.toggle('warm');
+  rb.textContent=document.body.classList.contains('warm')?'🌙 回到暗色':'☀ 暖白阅读';
+});
+</script>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { posts } from '../../data';
+const tuts = posts.filter(p => p.section === '干货教程');
+---
+<Base title="干货教程" description="从零到一的完整教程，文章里直接嵌可玩演示，先玩再学。">
+<main class="wrap"><Nav />
+<div class="eyebrow" style="margin-top:28px">干货教程 — 边看边玩</div>
+<h1 class="page">跟着做一遍</h1>
+<p class="lede">教程和笔记的区别：笔记是复盘，教程是你跟着一步步做。能嵌演示的都嵌进去。</p>
+{tuts.map(p => <a href={p.href}><div class="card"><span class={`tag ${p.stageClass}`}>{p.stage}</span><span class="meta">{p.minutes} · {p.date}</span><h3>{p.title}</h3><p>{p.summary}</p></div></a>)}
+<Footer /></main></Base>

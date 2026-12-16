@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { works } from '../data';
+---
+<Base title="作品集" description="fgnb 的作品集：小游戏、工具与视频，项目即门面。">
+<main class="wrap"><Nav />
+<div class="eyebrow" style="margin-top:28px">作品集 — 项目即门面</div>
+<h1 class="page">做出来的东西</h1>
+<p class="lede">已上线 11 件作品，这里先挂代表作。能玩的、能用的，都会陆续直达；开发中的也如实标注状态。</p>
+<div style="border-top:1px solid var(--line);margin-top:28px">
+{works.map(w => <div class="workrow"><b>{w.name}</b><span>{w.kind} · {w.status}</span></div>)}
+</div>
+<Footer /></main></Base>

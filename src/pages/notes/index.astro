@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { posts } from '../../data';
+const notes = posts.filter(p => p.section === 'AI 实训笔记');
+---
+<Base title="AI 实训笔记" description="真实做东西的过程与踩坑复盘，带完成度标签，持续生长。">
+<main class="wrap"><Nav />
+<div class="eyebrow" style="margin-top:28px">AI 实训笔记 — 持续生长</div>
+<h1 class="page">做过，才写</h1>
+<p class="lede">🌳 常青是写透了的，🌿 生长中是还在更新的。笔记不等完美，先发出来再长。</p>
+{notes.map(p => <a href={p.href}><div class="card"><span class={`tag ${p.stageClass}`}>{p.stage}</span><span class="meta">{p.minutes} · {p.date}</span><h3>{p.title}</h3><p>{p.summary}</p></div></a>)}
+<Footer /></main></Base>

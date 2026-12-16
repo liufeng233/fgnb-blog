@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { works, posts } from '../data';
+---
+<Base title="fgnb">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="subtitle">萧 瑟 秋 风 今 又 是</div>
+      <h1 class="giant">fgnb<span>.</span></h1>
+      <div class="rule"></div>
+      <p class="intro">独立创作者的工坊。游戏、工具、AI 实训——做出来，再写下来。好帖子，收进来。</p>
+      <div class="proof">已上线 11 件作品 · 每周五更新精选</div>
+      <a class="btn" href="#content">进入工坊&nbsp;&nbsp;↓</a>
+      <div class="direct">
+        <a href="#works">作品集</a><a href="#notes">实训笔记</a><a href="#pick">本周精选</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="content">
+    <nav class="top">
+      <a class="logo" href="/">fgnb<i>.</i></a>
+      <div class="pillnav"><a href="/works">作品</a><a href="/notes">笔记</a><a href="/tutorials">教程</a><a href="/picks">精选</a></div>
+    </nav>
+
+    <section id="works">
+      <div class="eyebrow">作品集 — 项目即门面</div>
+      <div class="worklist">
+        {works.map(w => (
+          <div class="workrow"><b>{w.name}</b><span>{w.kind} · {w.status}</span></div>
+        ))}
+      </div>
+      <p class="more"><a href="/works">全部作品 →</a></p>
+    </section>
+
+    <section id="notes">
+      <div class="eyebrow">AI 实训笔记 — 持续生长</div>
+      {posts.map(p => (
+        <a href={p.href}><div class="card">
+          <span class={`tag ${p.stageClass}`}>{p.stage}</span><span class="meta">{p.section} · {p.minutes}</span>
+          <h3>{p.title}</h3><p>{p.summary}</p>
+        </div></a>
+      ))}
+    </section>
+
+    <section id="pick">
+      <div class="eyebrow">fgnb 精选 — 每周五 · 大牛收录</div>
+      <div class="card pickcard">
+        <h3 style="margin-top:0"><a href="/picks/issue-1">第 1 期：这一周值得看的 5 篇</a></h3>
+        <p class="picklines">
+          · 用 AI 把小游戏做到微信首发，完整路线<br />
+          · 表情包帧率的隐藏标准<br />
+          · 一个人维护周刊八年的编辑法
+        </p>
+        <button class="btn btn-accent" id="qrBtn" style="padding:11px 20px;font-size:13px">公众号追更精选</button>
+        <a href="/rss.xml" class="rss">RSS</a>
+        <div id="qrBox">
+          <div class="qrph"></div>
+          <div>长按识别 · 伯虎如是说<br /><small>（二维码占位，待换真码）</small></div>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </main>
+  <style>
+    .hero{min-height:calc(100svh - 64px);display:flex;align-items:center;position:relative;z-index:1;
+      background:radial-gradient(120% 55% at 85% 0%,rgba(190,60,35,.26),transparent 55%),radial-gradient(100% 45% at 0% 85%,rgba(70,90,160,.18),transparent 55%)}
+    .hero-inner{width:100%;padding-top:40px;padding-bottom:24px}
+    .subtitle{font-size:12px;letter-spacing:.5em;color:var(--warm)}
+    .giant{font-size:clamp(104px,26vw,190px);line-height:.92;font-weight:900;letter-spacing:-.045em;margin:14px 0 0}
+    .giant span{color:var(--accent)}
+    .rule{width:44px;height:2px;background:var(--accent);margin:30px 0 24px}
+    .intro{font-size:17px;line-height:1.9;color:#d8d2c8;max-width:420px;margin:0}
+    .proof{margin-top:18px;font-size:12px;letter-spacing:.18em;color:var(--muted)}
+    .hero .btn{margin-top:36px}
+    .direct{margin-top:42px;display:flex;gap:24px;font-size:13px;color:#c9c3b8}
+    .direct a{border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
+    .direct a:hover{color:var(--accent)}
+    section{margin-top:44px}
+    .worklist{border-top:1px solid var(--line);margin-top:12px}
+    .more{font-size:13px;color:var(--muted)} .more a:hover{color:var(--accent)}
+    .pickcard{border-color:rgba(224,83,47,.45);background:linear-gradient(135deg,rgba(224,83,47,.13),transparent)}
+    .picklines{line-height:2;margin-bottom:16px}
+    .rss{font-size:11px;color:#8d877f;margin-left:12px}
+    #qrBox{display:none;margin-top:16px;text-align:center;background:#f7f3ea;border-radius:14px;padding:22px;color:#333;font-size:13px;line-height:1.8}
+    #qrBox small{color:#888}
+    .qrph{width:118px;height:118px;margin:0 auto 12px;background:repeating-conic-gradient(#222 0 25%,#f7f3ea 0 50%) 0 0/22px 22px;border:8px solid #fff;border-radius:6px}
+  </style>
+  <script>
+    var qb=document.getElementById('qrBox');
+    document.getElementById('qrBtn').addEventListener('click',function(){
+      qb.style.display=qb.style.display==='block'?'none':'block';
+    });
+  </script>
+</Base>
