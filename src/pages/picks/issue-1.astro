@@ -3,17 +3,58 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 const items = [
-  '用 AI 把小游戏做到微信首发，完整路线',
-  '表情包帧率的隐藏标准',
-  '一个人维护周刊八年的编辑法',
-  '（待选）本周第 4 篇',
-  '（待选）本周第 5 篇',
+  {
+    title: '喂给 AI agent 的 14 个动画仓库',
+    author: 'Ethan（@ethanm876）',
+    url: 'https://x.com/ethanm876/status/2132853299783348365',
+    why: '不是又一份「收藏吃灰」清单，它把动画库按 agent 能直接调用的形态打包——Motion / Anime.js 管网页动效，Lottie 管矢量图标，Konva / two.js 管教程内嵌可玩演示，Remotion / Manim / Motion Canvas 管代码生成视频。一张表看清每个库该用在哪条生产线上。',
+    core: '动效别再手写，选对库，质感和工时一起赢。',
+    landing: '已排进博客二期升级（Motion + Anime.js + Lottie，教程演示备 Konva）。',
+  },
+  {
+    title: '17 个免费仓库 = 一整套 UI 工作室',
+    author: '@iskunzhenbai',
+    url: 'https://x.com/iskunzhenbai/status/2132891184972660997',
+    why: '审美 / 组件 / 动效 / 验收四件套一次集齐。提醒一句：帖中几个星数明显灌水，别按星数选型；真东西是 Lucide 图标、Magic UI 光效组件，和 Taste Skill / Impeccable / Emil Kowalski 这类给 agent 装的审美技能包（装前先验仓库真身）。',
+    core: '清单当索引可以，当圣经不行——星数会灌水，验货不能省。',
+    landing: 'Lucide + Magic UI 候选进二期；三个审美技能包先验真伪再决定装不装。React 体系的 shadcn / Radix 不进 Astro 静态站。',
+  },
+  {
+    title: 'gemini-app2api：把 Gemini 额度榨干的开源桥',
+    author: 'AI产品普洱（@linlin454136）',
+    url: 'https://x.com/linlin454136/status/2132494206220272120',
+    why: '公众号第 18 期已经收过这条，博客精选再收一次正好互链——公众号看教程，博客留索引。',
+    core: '免费额度不是薅完就跑，是搭成管线长期用。',
+  },
+  {
+    title: 'agent-sprite-forge：AI 游戏角色原画一致动作',
+    author: '喵总研究所（@Maxdkhye）',
+    url: 'https://x.com/Maxdkhye/status/2132433776768639279',
+    why: '角色一致性是 AI 做游戏最先翻车的地方，这条给的是开源解法，不是演示视频。',
+    core: '一致性靠锚点和流程，不靠抽卡运气。',
+  },
+  {
+    title: '95 个游戏开发专业词词典，喂给 Vibe Coding Agent',
+    author: 'Keon聊AI（@kewangx）',
+    url: 'https://x.com/kewangx/status/2132490206439715016',
+    why: '跟 agent 说行话，返工少一半。词典类资源最适合精选收录——读者收藏的是你的筛选，不是原文。',
+    core: '提示词的上限，先被词汇量卡住。',
+  },
 ];
 ---
-<Base title="fgnb 精选 第 1 期" description="第 1 期：这一周值得看的 5 篇，附导读。">
+<Base title="fgnb 精选 第 1 期" description="第 1 期：这一周值得看的 5 篇，附导读与原文直达。">
 <main class="wrap"><Nav />
 <div class="eyebrow" style="margin-top:28px">fgnb 精选 — 第 1 期</div>
 <h1 class="page">这一周值得看的 5 篇</h1>
-<p class="lede">本期结构先行，真实条目与原文链接待填——不编造链接，选好了再上。</p>
-{items.map((t,i) => <div class="card"><span class="meta" style="margin:0">0{i+1}</span><h3>{t}</h3><p>导读待填：为什么值得看、核心一句、原文直达。</p></div>)}
+<p class="lede">导读式收录：为什么值得看、核心一句、原文直达。不整篇转载，筛选眼光就是产品。</p>
+{items.map((it,i) => (
+  <div class="card">
+    <span class="meta" style="margin:0">0{i+1}</span><span class="meta">{it.author}</span>
+    <h3>{it.title}</h3>
+    <p>{it.why}</p>
+    <p style="margin-top:10px"><b style="color:var(--warm)">核心一句：</b>{it.core}</p>
+    {it.landing && <p style="margin-top:6px"><b style="color:var(--warm)">对 fgnb 的落点：</b>{it.landing}</p>}
+    <p style="margin-top:12px"><a href={it.url} target="_blank" rel="noopener" style="color:var(--accent)">原文直达 →</a></p>
+  </div>
+))}
 <Footer /></main></Base>
