@@ -16,6 +16,7 @@ const fullTitle = title === 'fgnb' ? 'fgnb — 萧瑟秋风今又是' : `${title
 <meta property="og:site_name" content="fgnb" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script is:inline>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-anim');setTimeout(function(){document.documentElement.classList.remove('js-anim')},3000)}}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="fgnb" href="/rss.xml" />
 <style is:global>
 :root{--bg:#0E0E11;--ink:#E2E0DC;--muted:#9b958c;--warm:#cbb9a6;--accent:#e0532f;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.05)}
@@ -58,6 +59,22 @@ body.warm .lede{color:#57503f}body.warm #embers{display:none}
 #loader span:nth-child(2){animation-delay:.12s}#loader span:nth-child(3){animation-delay:.24s}#loader span:nth-child(4){animation-delay:.36s}#loader span:nth-child(5){animation-delay:.48s;color:var(--accent)}
 @keyframes rise{to{opacity:1;transform:none}}
 @media(max-width:560px){.pillnav{gap:11px;padding:8px 12px;letter-spacing:.06em}}
+/* 二期动效：入场预隐藏（JS 失败由 head 兜底移除）、页面淡入转场、图标对齐 */
+html.js-anim .subtitle,html.js-anim .giant,html.js-anim .intro,html.js-anim .proof,html.js-anim .hero .btn{opacity:0}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .28s ease both}
+::view-transition-new(root){animation:vt-in .38s ease both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+.lucide{display:inline-block;vertical-align:-2px}
+.pillnav a{display:inline-flex;align-items:center;gap:5px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.readtoggle{display:inline-flex;align-items:center;gap:6px}
+.card{transition:border-color .25s ease}
+a:hover>.card,.card:hover{border-color:rgba(224,83,47,.5)}
+@media(max-width:560px){.pillnav .lucide{display:none}}
+
 </style>
 </head>
 <body>
@@ -83,5 +100,6 @@ body.warm .lede{color:#57503f}body.warm #embers{display:none}
   addEventListener('scroll',function(){run=scrollY<innerHeight*.85},{passive:true});
 })();
 </script>
+<script>import '../scripts/anim.ts';</script>
 </body>
 </html>

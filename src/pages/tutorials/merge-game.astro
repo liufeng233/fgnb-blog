@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import { Sun, Moon } from '@lucide/astro';
 ---
 <Base title="从零做一个合成小游戏" description="物理掉落、合成判定、难度曲线，文章里直接嵌可玩演示，先玩再学。">
 <main class="wrap"><Nav />
 <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
   <span><span class="tag grow">🌿 生长中</span><span class="meta">干货教程 · 边看边玩 · 2026-12-16</span></span>
-  <button class="readtoggle" id="readBtn">☀ 暖白阅读</button>
+  <button class="readtoggle" id="readBtn"><span id="icoSun"><Sun size={14} /></span><span id="icoMoon" style="display:none"><Moon size={14} /></span><span id="readLabel">暖白阅读</span></button>
 </div>
 <h1 class="page">从零做一个合成小游戏</h1>
 <p class="lede">物理掉落、合成判定、难度曲线。先玩下面这个小演示，感受一下合成的爽点在哪，再往下看它是怎么搭的。</p>
@@ -36,7 +37,7 @@ import Footer from '../../components/Footer.astro';
 var rb=document.getElementById('readBtn');
 rb.addEventListener('click',function(){
   document.body.classList.toggle('warm');
-  rb.textContent=document.body.classList.contains('warm')?'🌙 回到暗色':'☀ 暖白阅读';
+  var warm=document.body.classList.contains('warm');document.getElementById('icoSun').style.display=warm?'none':'';document.getElementById('icoMoon').style.display=warm?'':'none';document.getElementById('readLabel').textContent=warm?'回到暗色':'暖白阅读';
 });
 var stage=document.getElementById('demoStage'),msg=document.getElementById('demoMsg'),n=0;
 var states=[

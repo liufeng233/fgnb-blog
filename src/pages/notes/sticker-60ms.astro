@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import { Sun, Moon } from '@lucide/astro';
 ---
 <Base title="表情包 60ms 一帧，我们踩过的坑" description="峰值动作必须留到最后一帧、第二半段绝不放慢——12 张栗子表情的完整复盘。">
 <main class="wrap"><Nav />
 <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
   <span><span class="tag ever">🌳 常青</span><span class="meta">AI 实训笔记 · 12 分钟 · 2026-12-16</span></span>
-  <button class="readtoggle" id="readBtn">☀ 暖白阅读</button>
+  <button class="readtoggle" id="readBtn"><span id="icoSun"><Sun size={14} /></span><span id="icoMoon" style="display:none"><Moon size={14} /></span><span id="readLabel">暖白阅读</span></button>
 </div>
 <h1 class="page">表情包 60ms 一帧，我们踩过的坑</h1>
 <p class="lede">峰值动作必须留到最后一帧、第二半段绝不放慢。这是做完 12 张栗子动态表情之后，留下来的硬规矩。</p>
@@ -30,7 +31,7 @@ import Footer from '../../components/Footer.astro';
 var rb=document.getElementById('readBtn');
 rb.addEventListener('click',function(){
   document.body.classList.toggle('warm');
-  rb.textContent=document.body.classList.contains('warm')?'🌙 回到暗色':'☀ 暖白阅读';
+  var warm=document.body.classList.contains('warm');document.getElementById('icoSun').style.display=warm?'none':'';document.getElementById('icoMoon').style.display=warm?'':'none';document.getElementById('readLabel').textContent=warm?'回到暗色':'暖白阅读';
 });
 </script>
 </Base>

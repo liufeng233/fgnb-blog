@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import { works, posts } from '../data';
+import { ArrowDown, ArrowRight, QrCode, Rss, LayoutGrid, NotebookPen, BookOpen, Sparkles } from '@lucide/astro';
 ---
 <Base title="fgnb">
   <section class="hero">
@@ -11,7 +12,7 @@ import { works, posts } from '../data';
       <div class="rule"></div>
       <p class="intro">独立创作者的工坊。游戏、工具、AI 实训——做出来，再写下来。好帖子，收进来。</p>
       <div class="proof">已上线 11 件作品 · 每周五更新精选</div>
-      <a class="btn" href="#content">进入工坊&nbsp;&nbsp;↓</a>
+      <a class="btn" href="#content">进入工坊<ArrowDown size={16} /></a>
       <div class="direct">
         <a href="#works">作品集</a><a href="#notes">实训笔记</a><a href="#pick">本周精选</a>
       </div>
@@ -21,7 +22,7 @@ import { works, posts } from '../data';
   <main class="wrap" id="content">
     <nav class="top">
       <a class="logo" href="/">fgnb<i>.</i></a>
-      <div class="pillnav"><a href="/works">作品</a><a href="/notes">笔记</a><a href="/tutorials">教程</a><a href="/picks">精选</a></div>
+      <div class="pillnav"><a href="/works"><LayoutGrid size={13} />作品</a><a href="/notes"><NotebookPen size={13} />笔记</a><a href="/tutorials"><BookOpen size={13} />教程</a><a href="/picks"><Sparkles size={13} />精选</a></div>
     </nav>
 
     <section id="works">
@@ -31,7 +32,7 @@ import { works, posts } from '../data';
           <div class="workrow"><b>{w.name}</b><span>{w.kind} · {w.status}</span></div>
         ))}
       </div>
-      <p class="more"><a href="/works">全部作品 →</a></p>
+      <p class="more"><a href="/works">全部作品 <ArrowRight size={13} /></a></p>
     </section>
 
     <section id="notes">
@@ -53,8 +54,8 @@ import { works, posts } from '../data';
           · 17 个免费仓库 = 一整套 UI 工作室<br />
           · gemini-app2api：把 Gemini 额度榨干的开源桥
         </p>
-        <button class="btn btn-accent" id="qrBtn" style="padding:11px 20px;font-size:13px">公众号追更精选</button>
-        <a href="/rss.xml" class="rss">RSS</a>
+        <button class="btn btn-accent" id="qrBtn" style="padding:11px 20px;font-size:13px"><QrCode size={15} />公众号追更精选</button>
+        <a href="/rss.xml" class="rss"><Rss size={12} /> RSS</a>
         <div id="qrBox">
           <div class="qrph"></div>
           <div>长按识别 · 伯虎如是说<br /><small>（二维码占位，待换真码）</small></div>
