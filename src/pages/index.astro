@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import { works, posts } from '../data';
+import { qrDataUri } from '../qr';
 import { ArrowDown, ArrowRight, QrCode, Rss, LayoutGrid, NotebookPen, BookOpen, Sparkles } from '@lucide/astro';
 ---
 <Base title="fgnb">
@@ -57,8 +58,8 @@ import { ArrowDown, ArrowRight, QrCode, Rss, LayoutGrid, NotebookPen, BookOpen, 
         <button class="btn btn-accent" id="qrBtn" style="padding:11px 20px;font-size:13px"><QrCode size={15} />公众号追更精选</button>
         <a href="/rss.xml" class="rss"><Rss size={12} /> RSS</a>
         <div id="qrBox">
-          <div class="qrph"></div>
-          <div>长按识别 · 伯虎如是说<br /><small>（二维码占位，待换真码）</small></div>
+          <img class="qrimg" src={qrDataUri} alt="公众号「伯虎如是说」二维码" width="640" height="853" loading="lazy" />
+          <div>微信扫一扫，关注伯虎如是说<br /><small>长按识别也可以 · 每周五精选追更</small></div>
         </div>
       </div>
     </section>
@@ -85,9 +86,9 @@ import { ArrowDown, ArrowRight, QrCode, Rss, LayoutGrid, NotebookPen, BookOpen, 
     .pickcard{border-color:rgba(224,83,47,.45);background:linear-gradient(135deg,rgba(224,83,47,.13),transparent)}
     .picklines{line-height:2;margin-bottom:16px}
     .rss{font-size:11px;color:#8d877f;margin-left:12px}
-    #qrBox{display:none;margin-top:16px;text-align:center;background:#f7f3ea;border-radius:14px;padding:22px;color:#333;font-size:13px;line-height:1.8}
+    #qrBox{display:none;margin-top:16px;text-align:center;background:#f7f3ea;border-radius:14px;padding:18px;color:#333;font-size:13px;line-height:1.8}
     #qrBox small{color:#888}
-    .qrph{width:118px;height:118px;margin:0 auto 12px;background:repeating-conic-gradient(#222 0 25%,#f7f3ea 0 50%) 0 0/22px 22px;border:8px solid #fff;border-radius:6px}
+    .qrimg{display:block;width:min(272px,90%);height:auto;margin:0 auto 14px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
   </style>
   <script>
     var qb=document.getElementById('qrBox');
