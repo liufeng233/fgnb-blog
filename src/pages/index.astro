@@ -29,7 +29,9 @@ import { ArrowDown, ArrowRight, QrCode, Rss, LayoutGrid, NotebookPen, BookOpen, 
     <section id="works">
       <div class="eyebrow">作品集 — 项目即门面</div>
       <div class="worklist">
-        {works.map(w => (
+        {works.slice(0, 4).map(w => w.url ? (
+          <a class="workrow" href={w.url} target="_blank" rel="noopener"><b>{w.name} ↗</b><span>{w.kind} · {w.status}</span></a>
+        ) : (
           <div class="workrow"><b>{w.name}</b><span>{w.kind} · {w.status}</span></div>
         ))}
       </div>

@@ -1,8 +1,12 @@
 export const works = [
-  { name: '小丸子合成屋', kind: '游戏', status: '已上线' },
-  { name: '旧物修复工坊', kind: '游戏', status: '开发中' },
-  { name: '微信动态表情包工坊', kind: '工具', status: '在用' },
-  { name: '古代养生大法', kind: '视频', status: '连载中' },
+  { name: '武林内传', kind: '游戏', status: '已上线 · 点开即玩', url: 'https://game.fgnb9527.top' },
+  { name: '小丸子合成屋', kind: '游戏', status: '已上线 · 抖音/小红书', url: '' },
+  { name: '小丸子上学路', kind: '游戏', status: '已上线 · 抖音/小红书', url: '' },
+  { name: '直觉勘误', kind: '视频', status: '连载中 · B站', url: 'https://www.bilibili.com/video/BV18mCDzsEXd' },
+  { name: '古代养生大法', kind: '视频', status: '连载中', url: '' },
+  { name: '伯虎如是说', kind: '公众号', status: '连载中', url: '' },
+  { name: '旧物修复工坊', kind: '游戏', status: '开发中', url: '' },
+  { name: '微信动态表情包工坊', kind: '工具', status: '在用', url: '' },
 ];
 
 export const posts = [
